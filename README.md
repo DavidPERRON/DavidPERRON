@@ -28,7 +28,14 @@ Most of my repositories are private.
 
 ### How I work
 
-I define the requirements, the architecture, the model choices and the acceptance tests. Implementation is done with AI coding agents under my review.
+I conceive and direct every product myself: business requirements, use cases, architecture, choice of data and models, priorities, testing, governance and commercial design. AI coding agents write the code under my direction and review.
+
+I run agents from Anthropic and OpenAI side by side, under working rules I wrote:
+
+- **I decide.** My requests and decisions are recorded in my own words, in one register shared by all agents. It holds more than 1,000 entries.
+- **Proof before "done".** Work counts as finished only with evidence: a file, a recorded version or a live page.
+- **Real use first.** A trial on made-up data is called a trial, never a delivery.
+- **The reference version is protected.** Agents work on a separate copy. I promote it only after it has been used and audited.
 
 `Python` `JavaScript` `TypeScript` `Swift` `Cloudflare Workers` `RunPod` `LLM evaluation` `speech recognition` `EU AI Act` `trade finance`
 
