@@ -10,6 +10,8 @@ That sheet of paper is the part no AI can do for me: deciding what the product s
 
 *Humans create. AI generates.*
 
+**Writing:** [Why my machine has a constitution](writing/constitution.md) · [en français](writing/constitution.fr.md)
+
 **Accepted by Cerebral Valley for two global AI hackathons:**
 
 - [Build the Future with the Gemini API](https://cerebralvalley.ai/e/gemini-new-year-hackathon), with Google DeepMind (December 2026 to January 2027)
