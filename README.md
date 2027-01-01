@@ -154,4 +154,4 @@ I run agents from Anthropic and OpenAI side by side, under working rules I wrote
 - LinkedIn Learning author: banking, AI and technology
 - Executive Master in AI, Institut Mines-Télécom Business School
 
-Contact: [LinkedIn](https://www.linkedin.com/in/davidperron)
+Contact: [Aequitas Consultus](https://aequitas-consultus.com/en) · [LinkedIn](https://www.linkedin.com/in/davidperron)
