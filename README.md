@@ -1,8 +1,14 @@
 # David Perron
 
-Twenty years in corporate and investment banking at JPMorgan, Barclays and HSBC.
+I advise companies on AI strategy, governance and implementation.
 
-Since 2025, founder of [Aequitas Consultus](https://www.aequitus.net) in Paris. I advise on AI strategy, governance and adoption, and I design my own AI products.
+I also create AI products, and it rarely goes as planned. An idea arrives and looks simple. I try it, and most of the time it fails. That irritates me, so I close the computer, take a sheet of paper and think it through, the way we all did before AI.
+
+Then I come back with more structure and a clearer mind, knowing the result will still not be final. I will rework a product ten times if I have to, a hundred if necessary.
+
+That sheet of paper is the part no AI can do for me: deciding what the product should be. Everything after that, AI can generate.
+
+*Humans create. AI generates.*
 
 **Accepted by Cerebral Valley for two global AI hackathons:**
 
@@ -14,18 +20,86 @@ Since 2025, founder of [Aequitas Consultus](https://www.aequitus.net) in Paris. 
 | Product | What it does | Keywords |
 |---|---|---|
 | **[Clear AI-Act](https://clearai-act.eu)** | Audit trail for the EU AI Act: each finding tied to its evidence, version and human decision | `EU AI Act` `audit trail` `Flutter` `Rust` |
-| **[Assay Nexus](https://assay.nexus)** | Explainable candidate matching for executive search | `explainable AI` `research agents` `pseudonymisation` |
+| **[Assay Nexus](https://assay.nexus)** | Explainable candidate matching for executive search. Access by invitation, pilots on fictitious data | `explainable AI` `research agents` `pseudonymisation` |
 | **[AI Leaders in Banking](https://ai-leaders.net)** | Private network for the people who lead AI in banks, with public bank profiles | `banking AI` `Cloudflare Workers` `TypeScript` |
-| **[AI, Banking & Finance](https://podcast.aequitus.net)** | Podcast and AI Press Review, produced by an automated pipeline under editorial control | `LLM pipeline` `source verification` `text to speech` |
+| **[AI, Banking & Finance](https://podcast.aequitas-consultus.com)** | Podcast and AI Press Review, produced by an automated pipeline under editorial control | `LLM pipeline` `source verification` `text to speech` |
 | **[ScreenScroller](https://screenscroller.com)** | Teleprompter that follows the speaker's voice | `speech tracking` `live text alignment` `iOS` `Android` |
 | **[Lucide · Tyramine](https://apps.apple.com/fr/app/lucide-tyramine/id6767176900)** | Meal diary estimating dietary tyramine from a reference base of more than 700 foods | `mobile app` `data curation` `on-device data` |
 | **[Go Bac Pro](https://gobacpro.fr)** | Guidance towards vocational and technological studies in France, with voice and dyslexia-friendly design | `voice interface` `accessibility` `open data` |
 | **[Médecine 2038](https://medecine2038.org)** | Admission chances for French medical studies, faculty by faculty | `admissions model` `open data` |
 | **[Ta Doublette](https://tadoublette.com)** | Compares more than 3,000 French bachelor's programmes: access, success, jobs, rent and city life | `open data` `decision support` |
 
+## Selected work
+
+Six problems, how each one is handled, and where to check. I set the requirements, the architecture and the acceptance tests. AI coding agents write the code under my direction and review.
+
+### 1. Choosing a language model without overpaying or losing quality
+
+**Problem.** Teams often send every task to the most expensive model, or cut costs and discover the quality loss later.
+
+**Approach.** Polaris treats quality as a constraint. It sets a quality floor for the task, removes every model below it, then lets the remaining ones compete on cost. Each decision comes with its reason, refusals included. Project estimates are given as a range with a confidence level.
+
+**Check it.** [Open code, MIT licence](https://github.com/DavidPERRON/polaris-model-router), 30 offline tests. This runs without an API key, on a bundled catalogue of fictional models:
+
+```text
+$ python -m polaris --sample route --profile code --level high
+acme/large
+  why       cheapest model above the floor
+  floor     60 (high, code)
+  score     62
+  cost      $0.02700 per call
+  eligible  2 models
+```
+
+### 2. Keeping a teleprompter in step with a live voice
+
+**Problem.** A fixed scrolling speed forces the speaker to follow the machine. Real speakers pause, repeat themselves and skip words, and speech recognition mishears some of them.
+
+**Approach.** ScreenScroller aligns the words it has just heard with the nearby part of the script, using weighted sequence alignment. Long words count more than short ones, and a distant jump needs stronger evidence. Scrolling follows the reader's measured pace and stops on silence. The tracker works on recognised words and never receives the audio. Its tests cover languages written without spaces, such as Mandarin.
+
+**Check it.** [Product site](https://screenscroller.com) and [free demo of the reading screen](https://screenscroller.com/demo). Voice tracking comes with the licence.
+
+### 3. Making an AI Act review traceable
+
+**Problem.** The conclusion of an AI review is only useful if someone else can see which document, which version and whose decision it rests on.
+
+**Approach.** Clear AI-Act fingerprints and versions every document, and ties each citation to an exact passage. Contradictions stay open until a person settles them with a written reason. When a document changes, the approvals that depend on it return to review. Passages marked confidential are blocked from leaving the file. AI models can only make proposals.
+
+**Check it.** [Online demo](https://www.clearai-act.eu/demo/): an example service company with two departments and two AI systems, from scoping to handover.
+
+### 4. Turning admissions data into an honest estimate
+
+**Problem.** Students applying to French medical studies face hundreds of programmes, with the evidence spread across national data and faculty documents.
+
+**Approach.** Médecine 2038 compares 800 programmes. For 743 of them it calculates an estimate from the student's profile and the 2024 and 2025 national admissions data. For the others it explains in words what is known and why there is no figure. The documentary base includes 544 selection documents, or 15,573 pages.
+
+**Check it.** [Médecine 2038](https://medecine2038.org) states its coverage, its data years and what it does not promise.
+
+### 5. Documenting how banks really use AI
+
+**Problem.** In public statements, an announcement, a pilot and a system in production often sound the same.
+
+**Approach.** I bring the banking knowledge, and the research tools collect published sources, keep their dates and separate a bank from its group. AI Leaders in Banking turns this into public profiles with key figures, a timeline and source links. The directory lists 115 European banks in 19 countries, and their profiles are being published progressively.
+
+**Check it.** [AI Leaders in Banking](https://ai-leaders.net).
+
+### 6. Producing AI news that can be checked
+
+**Problem.** The same announcement is republished many times, often without its date, its source or its limits.
+
+**Approach.** AI Press Review searches widely, including in Mandarin, then keeps a short selection. Primary sources come first, copies of the same story are grouped, figures are attributed, and event dates are kept apart from republication dates. A person reviews each edition before it is published.
+
+**Check it.** [Published method](https://podcast.aequitas-consultus.com/how-it-works) and [episodes with references](https://podcast.aequitas-consultus.com).
+
+### What these products share
+
+- **Uncertainty is shown.** A range, a reason or an open question is more useful than a confident wrong answer.
+- **AI proposes, a person decides.** Sensitive steps wait for a human decision.
+- **Rules come before models.** Dates, permissions, budgets and quotations are checked by ordinary code wherever possible.
+
 ## Products offline
 
-Private, in testing or in development.
+Private, in testing or in development. Most of my repositories are private too.
 
 | Product | What it does | Stage | Keywords |
 |---|---|---|---|
@@ -60,12 +134,6 @@ Private, in testing or in development.
 
 **Code and platforms:** `Python` `TypeScript` `JavaScript` `React` `Swift` `SwiftUI` `Flutter` `Rust` `SQLite` `Cloudflare Workers` `D1` `Durable Objects` `Vectorize` `Stripe` `Playwright`
 
-## Open code
-
-**[polaris-model-router](https://github.com/DavidPERRON/polaris-model-router)**: picks the cheapest language model that clears a measured quality floor, explains the choice and prices a project before it runs. Python, no dependency.
-
-Most of my other repositories are private.
-
 ## How I work
 
 I conceive and direct every product myself: business requirements, use cases, architecture, choice of data and models, priorities, testing, governance and commercial design. AI coding agents write the code under my direction and review.
@@ -79,8 +147,9 @@ I run agents from Anthropic and OpenAI side by side, under working rules I wrote
 
 ## Background
 
+- More than twenty years in international finance, including roles at JPMorgan, Barclays and HSBC in trade finance, working capital and transaction services
 - Signatory to the EU AI Pact pledges
-- Independent expert to the European Commission
+- Registered expert with the European Commission
 - Deeptech adviser for Bpifrance
 - LinkedIn Learning author: banking, AI and technology
 - Executive Master in AI, Institut Mines-Télécom Business School
